@@ -219,10 +219,23 @@ hl.config({
 ---------------
 
 hl.config({
+    device = {
+        {
+            name = "kingston-hyperx-alloy-origins-core",
+            kb_layout = "us,latam,ru",
+            --kb_options = "grp:alt_space_toggle",
+        }
+    }
+})
+
+
+hl.config({
     input = {
-        kb_layout  = "us",
+        kb_layout  = "us,latam,ru",
         kb_variant = "",
         kb_model   = "",
+        --kb_options = "grp:alt_space_toggle",
+        --kb_options = "grp:win_space_toggle",
         kb_options = "",
         kb_rules   = "",
 
@@ -277,6 +290,8 @@ hl.bind(mainMod .. " + K",  hl.dsp.layout('cycleprev'))
 
 hl.bind(mainMod .. " + comma",  hl.dsp.layout('addmaster'))
 hl.bind(mainMod .. " + period",  hl.dsp.layout('removemaster'))
+
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("~/.config/hypr/scripts/language-switcher.sh"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
