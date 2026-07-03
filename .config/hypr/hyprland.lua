@@ -42,7 +42,7 @@ local menu        = "wofi"
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
 
-hl.on("hyprland.start", function () 
+hl.on("hyprland.start", function ()
   hl.exec_cmd("waybar & sleep 2 && synology-drive")
   hl.exec_cmd("hypridle")
 end)
@@ -279,8 +279,6 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + Return", hl.dsp.layout("swapwithmaster"))
-hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({mode = 'maximized'}))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + H",  hl.dsp.focus({ direction = "left" }))
@@ -290,8 +288,18 @@ hl.bind(mainMod .. " + K",  hl.dsp.layout('cycleprev'))
 
 hl.bind(mainMod .. " + comma",  hl.dsp.layout('addmaster'))
 hl.bind(mainMod .. " + period",  hl.dsp.layout('removemaster'))
+hl.bind(mainMod .. " + Return", hl.dsp.layout("swapwithmaster"))
+hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({mode = 'maximized'}))
 
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("~/.config/hypr/scripts/language-switcher.sh"))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("~/.config/hypr/scripts/language-switcher.sh")) -- Switch keyboard layouts.
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill waybar || waybar")) -- Toggle waybar.
+
+-- Screenshot keybindings
+local filename = "\"$(date +'%F %T').png\""
+hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m output -f " .. filename)) -- Monitor screenshot
+hl.bind("ALT + Print", hl.dsp.exec_cmd("hyprshot -m window -f " .. filename)) -- Window screenshot
+hl.bind("ALT + SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region -f " .. filename)) -- Region screenshot
+
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -377,3 +385,41 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- White boarder for full screen windows.
+hl.window_rule({
+    match = { fullscreen = true, },
+    border_color = "#F0F0F0 #880808"
+})
+
+hl.window_rule({
+    match = { class = "^(.* Browser)$" },
+    float = true,
+})
+
+hl.window_rule({
+    match = { class = "^(brave-browser)$" }, -- Use hyprctl clients
+    workspace = "10",
+})
+
+hl.window_rule({
+    match = { class = "^(google-chrome-stable)$" },
+    workspace = 10,
+})
+
+-- Fix pinentry losing focus
+hl.window_rule({
+  match       = { class = "(pinentry-)(.*)" },
+  stay_focused = true,
+})
+
+hl.bind("SUPER + up", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 0 })\''))
+hl.bind("SUPER + left", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 1 })\''))
+hl.bind("SUPER + down", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 2 })\''))
+hl.bind("SUPER + right", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 3 })\''))
+
+-- Toggle global keybindings on and off.
+hl.bind("SUPER + J", hl.dsp.submap("clean"))
+hl.define_submap("clean", function()
+    hl.bind("SUPER + J", hl.dsp.submap("reset"))
+end)
