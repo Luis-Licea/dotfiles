@@ -1,5 +1,6 @@
-{pkgs, ...}:
-with pkgs; let
+{ pkgs, ... }:
+with pkgs;
+let
   bat-utils = with bat-extras; [
     bat
     batdiff
@@ -52,13 +53,11 @@ with pkgs; let
     xdotool
   ];
   fileManagers = [
-    ranger
     xdragon
     # joshuto
   ];
   viewers = [
     glow # Needed by Neovim Telescope for Markdown file previews.
-    nvimpager
   ];
   other = [
     bluetuith
@@ -71,7 +70,6 @@ with pkgs; let
     asciinema
     nix-direnv
     yq-go # Yaml processor.
-    tealdeer
 
     gnome.gnome-disk-utility # Look into cfdisk parted
     # frogmouth
@@ -83,7 +81,8 @@ with pkgs; let
     handbrake
     # vivid
   ];
-in {
+in
+{
   home.packages =
     bat-utils
     # ++ browsers

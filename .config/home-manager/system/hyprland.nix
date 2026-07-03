@@ -54,6 +54,8 @@
       paperwork # HM version is a few minor versions behind.
       simple-scan # HM version does not work correctly.
 
+      tealdeer # Man pages
+
     ];
     etc."greetd/environments".text = ''
       Hyprland
