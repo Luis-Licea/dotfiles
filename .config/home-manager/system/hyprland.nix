@@ -30,7 +30,8 @@
       xdg-utils # for opening default programs when clicking links
       thunar # dolphin installs the fucking annoying, intrusive kwallet
 
-      alacritty # Essential.
+      # Terminal
+      kitty
 
       # Music
       eartag

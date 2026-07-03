@@ -28,7 +28,7 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal    = "alacritty"
+local terminal    = "kitty"
 local fileManager = "thunar"
 local menu        = "wofi"
 
@@ -411,6 +411,18 @@ hl.window_rule({
 hl.window_rule({
   match       = { class = "(pinentry-)(.*)" },
   stay_focused = true,
+})
+
+-- Master layout does not work well with Alacritty and Ueberzug.
+hl.window_rule({
+    match = { title = "^(ueberzug.*)$" },
+    float = true,
+    no_initial_focus = true,
+    no_anim   = true,
+    border_size = 0,
+    rounding = 0,
+    center = false,
+    no_focus = true,
 })
 
 hl.bind("SUPER + up", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 0 })\''))
