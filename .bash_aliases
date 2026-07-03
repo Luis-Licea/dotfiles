@@ -130,12 +130,12 @@ kpass-add() {
     printf "%s\n%s" "$db_password" "$entry_password" | keepassxc-cli add ~/Documents/Vault.kdbx "${@:1: -1}" -p
 }
 
-function y() {
+yazi-cd() {
     local tmp cwd
 	  tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
 	  command yazi "$@" --cwd-file="$tmp"
 	  IFS= read -r -d '' cwd < "$tmp"
-	  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || return
+	  [[ "$cwd" != "$PWD" && -d "$cwd" ]] && builtin cd -- "$cwd" || return
 	  command rm -f -- "$tmp"
 }
 
@@ -215,12 +215,11 @@ alias dotfilesui='repo_ui ~/.config/dotfiles/ ~ && git-summary ~/Documents -s'
 alias passbgit='repo_git ~/.local/share/pass/.backup/.git ~/.local/share/pass/.backup'
 alias passbgui='repo_ui ~/.local/share/pass/.backup/.git ~/.local/share/pass/.backup'
 
-alias q='exit' # quit
-alias e='$EDITOR'
-alias v='$VISUAL'
+alias e='exit'
+alias ed='$EDITOR'
+alias vi='$VISUAL'
 alias g='git'
-alias n='nvim'
-alias r='rangercd'
+alias c='yazi-cd'
 alias в='exit'
 
 alias alacrittyx11='WAYLAND_DISPLAY= alacritty'
