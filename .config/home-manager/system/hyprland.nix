@@ -1,4 +1,7 @@
 { pkgs, ... }: {
+  imports = [
+    ./beets.nix
+  ];
   programs = {
     geary.enable = true;
     hyprland = {
@@ -33,7 +36,6 @@
       eartag
       media-downloader # Yt-dlp front-end
       lollypop # Music player
-      beets # Musig organizer
       lrcget # Synced lyrics downloader
 
       # Version control
@@ -56,6 +58,10 @@
 
       tealdeer # Man pages
 
+      fd # Friendly 'find' alternative
+
+      keepassxc
+      wl-clipboard
     ];
     etc."greetd/environments".text = ''
       Hyprland

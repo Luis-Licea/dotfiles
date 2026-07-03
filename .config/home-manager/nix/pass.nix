@@ -2,7 +2,8 @@
   pkgs,
   config,
   ...
-}: {
+}:
+{
   # Needed to work with pass.
   home.file.".local/share/gnupg/gpg-agent.conf".text = ''
     # ╔═════════════════════════ gpg-agent configuration ═════════════════════════╗
@@ -24,8 +25,6 @@
   home.packages = with pkgs; [
     gcr # Needed for Gnome pin-entry.
     gnupg
-    keepassxc
     pass
-    wl-clipboard
   ];
 }

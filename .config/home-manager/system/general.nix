@@ -9,10 +9,9 @@
     # ./8bitdo.nix
     # ./dwl.nix
     # ./gnome.nix
-    # ./gpu.nix
     # ./synology.nix
     ./ai.nix
-    # ./game.nix
+    ./game.nix
     ./hyprland.nix
     ./shell.nix
     ./pager.nix
@@ -22,7 +21,7 @@
     ./printer.nix
     # ./wine.nix
     # ./audio.nix
-    #./block-youtube.nix
+    # ./block-youtube.nix
     ./ntfs.nix
     # ./virtualization.nix
   ];

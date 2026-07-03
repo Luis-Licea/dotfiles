@@ -1,4 +1,5 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   pythonPackages = with pkgs; [
     black # Python formatter.
     isort # Python formatter.
@@ -69,14 +70,9 @@
 
     # jdk17 # Needed by ltex-ls.
   ];
-in {
-  home.packages =
-    other
-    ++ pythonPackages
-    ++ bashPackages
-    ++ nixPackages
-    ++ cppPackages;
-    # ++ webDevPackages;
+in
+{
+  home.packages = other ++ pythonPackages ++ bashPackages ++ nixPackages ++ cppPackages;
 
   programs.neovim = {
     enable = true;
@@ -99,6 +95,8 @@ in {
 
       # Install the vim-airline plugin
       # vimPlugins.vim-airline
+      #
+      glow # Needed by Neovim Telescope for Markdown file previews.
     ];
   };
 }

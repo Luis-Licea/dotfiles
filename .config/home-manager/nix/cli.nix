@@ -12,8 +12,6 @@ let
   ];
   # browsers = [
   #   chawan
-  #   lynx
-  #   w3m
   # ];
   networkMetrics = [
     # aria2 # Multi-protocol & multi-source command-line download utility.
@@ -38,7 +36,6 @@ let
     fastfetch
   ];
   search = [
-    fd
     fzf # Fuzzy finder.
     ripgrep # Search files.
   ];
@@ -57,7 +54,6 @@ let
     # joshuto
   ];
   viewers = [
-    glow # Needed by Neovim Telescope for Markdown file previews.
   ];
   other = [
     bluetuith
@@ -76,7 +72,6 @@ let
 
     # hexyl
     # numbat
-    essentia-extractor
     ffmpeg-full
     handbrake
     # vivid
