@@ -65,7 +65,7 @@ smartplaylist:
         - name: BPM 180-200.m3u
           query: bpm:180..200 bpm+
 
-# beet -vv xt -v
+# (cd ~/SynologyDrive/Music && beet -vv xt [query])
 xtractor:
   auto: no
   dry-run: no
@@ -73,21 +73,23 @@ xtractor:
   threads: 1
   force: no
   quiet: no
-  keep_output: yes
-  keep_profiles: yes
-  output_path: ~/.config/beets/essentia/
-  # All targets (except for bpm) are stored in item_attributes table.
+  keep_output: no
+  keep_profiles: no
+  # output_path: ~/.config/beets/essentia/ # Defaults to /tmp/xtractor
+  # All low and high targets (except bpm) are stored in the item_attributes table.
   low_level_targets:
     chords_key:
       path: "tonal.chords_key"
       type: string
+      required: yes
     chords_scale:
       path: "tonal.chords_scale"
       type: string
+      required: yes
     dynamic_complexity:
       path: "lowlevel.dynamic_complexity"
       type: float
-
+      required: yes
     # Defaults {
     bpm:
       path: "rhythm.bpm"
@@ -96,9 +98,11 @@ xtractor:
     danceability:
       path: "rhythm.danceability"
       type: float
+      required: yes
     beats_count:
       path: "rhythm.beats_count"
       type: integer
+      required: yes
     average_loudness:
       path: "lowlevel.average_loudness"
       type: float
@@ -108,37 +112,47 @@ xtractor:
     timbre: 
       path: "highlevel.timbre.value" # Dark or bright
       type: string
+      required: yes
     timbre_bright: 
       path: "highlevel.timbre.all.bright"
       type: float
+      required: yes
     timbre_dark: 
       path: "highlevel.timbre.all.dark"
       type: float
+      required: yes
     genre_rosamerica_cla: # Classical
       path: "highlevel.genre_rosamerica.all.cla"
       type: float
+      required: yes
     genre_rosamerica_dan: # Dance
       path: "highlevel.genre_rosamerica.all.dan"
       type: float
+      required: yes
     genre_rosamerica_hip: # Hip hop
       path: "highlevel.genre_rosamerica.all.hip"
       type: float
+      required: yes
     genre_rosamerica_jaz: # Jazz
       path: "highlevel.genre_rosamerica.all.jaz"
       type: float
+      required: yes
     genre_rosamerica_pop: # Pop
       path: "highlevel.genre_rosamerica.all.pop"
       type: float
+      required: yes
     genre_rosamerica_rhy: # Rhythm and Blues
       path: "highlevel.genre_rosamerica.all.rhy"
       type: float
+      required: yes
     genre_rosamerica_roc: # Rock
       path: "highlevel.genre_rosamerica.all.roc"
       type: float
+      required: yes
     genre_rosamerica_spe: # Speech
       path: "highlevel.genre_rosamerica.all.spe"
       type: float
-
+      required: yes
     # Defaults {
     danceable:
       path: "highlevel.danceability.all.danceable"
@@ -151,9 +165,11 @@ xtractor:
     is_male:
       path: "highlevel.gender.all.male"
       type: float
+      required: yes
     is_female:
       path: "highlevel.gender.all.female"
       type: float
+      required: yes
     genre_rosamerica:
       path: "highlevel.genre_rosamerica.value"
       type: string
@@ -165,9 +181,11 @@ xtractor:
     is_voice:
       path: "highlevel.voice_instrumental.all.voice"
       type: float
+      required: yes
     is_instrumental:
       path: "highlevel.voice_instrumental.all.instrumental"
       type: float
+      required: yes
     mood_acoustic:
       path: "highlevel.mood_acoustic.all.acoustic"
       type: float
@@ -204,18 +222,23 @@ xtractor:
     mood_mirex_cluster_1:
       path: "highlevel.moods_mirex.all.Cluster1"
       type: float
+      required: yes
     mood_mirex_cluster_2:
       path: "highlevel.moods_mirex.all.Cluster2"
       type: float
+      required: yes
     mood_mirex_cluster_3:
       path: "highlevel.moods_mirex.all.Cluster3"
       type: float
+      required: yes
     mood_mirex_cluster_4:
       path: "highlevel.moods_mirex.all.Cluster4"
       type: float
+      required: yes
     mood_mirex_cluster_5:
       path: "highlevel.moods_mirex.all.Cluster5"
       type: float
+      required: yes
     # }
   essentia_extractor: /run/current-system/sw/bin/essentia_streaming_extractor_music
   extractor_profile:
@@ -234,12 +257,13 @@ xtractor:
           - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_aggressive.history
           - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_electronic.history
           - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_happy.history
-          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_sad.history
           - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_party.history
           - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_relaxed.history
-          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/voice_instrumental.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_sad.history
           - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/moods_mirex.history
           - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/timbre.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/tonal_atonal.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/voice_instrumental.history
     chromaprint:
       compute: 0
 
