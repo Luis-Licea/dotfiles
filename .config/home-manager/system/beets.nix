@@ -1,4 +1,8 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  ...
+}:
 let
   beetsXtractor = pkgs.python3Packages.buildPythonPackage rec {
     pname = "beets-xtractor";
@@ -22,10 +26,14 @@ let
       license = lib.licenses.mit;
     };
   };
+  gaia = pkgs.callPackage ./gaia.nix { };
+  essentiaExtractor = pkgs.callPackage ./essentia/default.nix { inherit gaia; };
 in
 {
   environment.systemPackages = [
-    pkgs.essentia-extractor
+    essentiaExtractor
+    gaia
+    # pkgs.essentia-extractor
     (pkgs.python3.withPackages (python-pkgs: [
       python-pkgs.beets
       beetsXtractor
