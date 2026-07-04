@@ -1,28 +1,34 @@
-plugins: musicbrainz missing info autobpm smartplaylist lyrics
+plugins: musicbrainz missing info smartplaylist lyrics xtractor
 
-# nix-shell -p pipx
-# pipx ensurepath
-# pipx install beets-xtractor
-# beet xtractor
-# pipx install beets
-# pipx inject beets beets-xtractor   
+directory: ~/SynologyDrive/Music
 
+# Redundant due to beets-xtractor
+autobpm:
+    auto: yes
+    force: no
+    beat_track_kwargs: {}
+    quiet: no
 
-# chroma
-#python313Packages.beetcamp
+missing:
+    count: no
+    total: no
+
+play:
+    command: lollypop
+
+musicbrainz:
+  genres: yes
 
 replaygain:
     # [a]lbum [w]rite tag to file
     # beet replaygain -a -w --threads 4
     backend: ffmpeg
 
-
 lyrics:
     auto: yes
     synced: yes
     keep_synced: yes
     sources: [lrclib]
-    # force: yes
 
 smartplaylist:
     relative_to: ~/SynologyDrive/Music/Playlists
@@ -59,21 +65,32 @@ smartplaylist:
         - name: BPM 180-200.m3u
           query: bpm:180..200 bpm+
 
-autobpm:
-    auto: yes
-    force: no
-    beat_track_kwargs: {}
-    quiet: no
+# beet -vv xt -v
+xtractor:
+  auto: no
+  dry-run: no
+  write: no
+  # threads: 1
+  # force: no
+  # quiet: no
+  keep_profiles: yes
+  keep_output: yes
+  output_path: ~/e
 
-missing:
-    count: no
-    total: no
-
-play:
-    command: lollypop
-
-musicbrainz:
-  genres: yes
-
-directory: ~/SynologyDrive/Music
+  essentia_extractor: /run/current-system/sw/bin/essentia_streaming_extractor_music
+  extractor_profile:
+    highlevel:
+      svm_models:
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/danceability.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/gender.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/genre_rosamerica.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_acoustic.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_aggressive.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_electronic.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_happy.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_sad.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_party.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/mood_relaxed.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/voice_instrumental.history
+          - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/moods_mirex.history
 

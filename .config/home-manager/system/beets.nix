@@ -33,7 +33,6 @@ in
   environment.systemPackages = [
     essentiaExtractor
     gaia
-    # pkgs.essentia-extractor
     (pkgs.python3.withPackages (python-pkgs: [
       python-pkgs.beets
       beetsXtractor
