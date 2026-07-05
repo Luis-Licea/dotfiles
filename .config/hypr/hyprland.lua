@@ -335,6 +335,17 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
+-- Rotate monitor.
+hl.bind("SUPER + up", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 0 })\''))
+hl.bind("SUPER + left", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 1 })\''))
+hl.bind("SUPER + down", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 2 })\''))
+hl.bind("SUPER + right", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 3 })\''))
+
+-- Toggle global keybindings on and off.
+hl.bind("SUPER + J", hl.dsp.submap("clean"))
+hl.define_submap("clean", function()
+    hl.bind("SUPER + J", hl.dsp.submap("reset"))
+end)
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
@@ -418,20 +429,14 @@ hl.window_rule({
     match = { title = "^(ueberzug.*)$" },
     float = true,
     no_initial_focus = true,
-    no_anim   = true,
+    no_anim = true,
     border_size = 0,
     rounding = 0,
-    center = false,
-    no_focus = true,
 })
 
-hl.bind("SUPER + up", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 0 })\''))
-hl.bind("SUPER + left", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 1 })\''))
-hl.bind("SUPER + down", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 2 })\''))
-hl.bind("SUPER + right", hl.dsp.exec_cmd('hyprctl eval \'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", transform = 3 })\''))
+-- Make Synology window not close when hovering out.
+hl.window_rule({
+  match       = { class = "^cloud-drive-ui$" },
+  stay_focused = true,
+})
 
--- Toggle global keybindings on and off.
-hl.bind("SUPER + J", hl.dsp.submap("clean"))
-hl.define_submap("clean", function()
-    hl.bind("SUPER + J", hl.dsp.submap("reset"))
-end)

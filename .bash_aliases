@@ -220,9 +220,11 @@ alias e='exit'
 alias ed='$EDITOR'
 alias vi='$VISUAL'
 alias g='git'
+alias se='yazi-cd' # Search
 # alias c='yazi-cd'
 alias в='exit'
-alias r='yazi-cd'
+alias rm='echo "This is not the command you are looking for."; false'
+alias r='echo "This is not the command you are looking for."; false'
 
 alias fixtime='sudo ntpd -qg' # ntpdate -s ntp.ubuntu.com; sudo hwclock -w
 alias gdiff='git fetch && git diff origin/master HEAD'

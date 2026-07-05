@@ -14,7 +14,6 @@ let
     eartag
     kdePackages.gwenview
     krita
-    onlyoffice-bin
     # soundconverter
     sqlite
     sqlitebrowser

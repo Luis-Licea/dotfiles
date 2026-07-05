@@ -63,6 +63,12 @@
 
       keepassxc
       wl-clipboard
+
+      # Files
+      onlyoffice-desktopeditors
+
+      # Finance
+      actual-server
     ];
     etc."greetd/environments".text = ''
       Hyprland

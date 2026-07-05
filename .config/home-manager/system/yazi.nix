@@ -17,7 +17,6 @@
   };
 
   environment.systemPackages = [
-    # Needed for image previews.
-    pkgs.ueberzugpp
+    pkgs.trash-cli # View files deleted by yazi.
   ];
 }

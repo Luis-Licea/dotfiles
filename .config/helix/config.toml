@@ -16,6 +16,8 @@ hidden = false
 y = ["yank", ":clipboard-yank"]
 # Delete text to end of line.
 D = ["ensure_selections_forward", "extend_to_line_end", "delete_selection"]
+# Select line up.
+X = ["extend_line_up", "extend_to_line_bounds"]
 
 # Fast scroll up.
 C-k = "page_up"
