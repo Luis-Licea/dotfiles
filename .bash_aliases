@@ -43,15 +43,6 @@ repo_ui() {
     VISUAL=$EDITOR gitui -d "$1" -w "$2" "${@:3}"
 }
 
-rangercd() {
-    local temporary_directory
-    temporary_directory=$(mktemp)
-    ranger --choosedir="$temporary_directory" -- "${@:-$PWD}"
-    cd "$(cat "$temporary_directory")" || exit
-    rm "$temporary_directory"
-    echo "Level ${RANGER_LEVEL:-0}"
-}
-
 # Create a symlink to globally installed node modules for access to Mocha and Chai.
 setup_js_scratchpad() {
     [[ $(command -v npm) ]] && nvm_node_modules=$(npm -g root)/npm/node_modules
@@ -128,15 +119,6 @@ kpass-add() {
     db_password=$(pass keepassxc-cli)
     entry_password="${*: -1}" # The last argument is the entry password.
     printf "%s\n%s" "$db_password" "$entry_password" | keepassxc-cli add ~/Documents/Vault.kdbx "${@:1: -1}" -p
-}
-
-yazi-cd() {
-    local tmp cwd
-	  tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
-	  command yazi "$@" --cwd-file="$tmp"
-	  IFS= read -r -d '' cwd < "$tmp"
-	  [[ "$cwd" != "$PWD" && -d "$cwd" ]] && builtin cd -- "$cwd" || return
-	  command rm -f -- "$tmp"
 }
 
 ################################################################################
@@ -220,8 +202,7 @@ alias e='exit'
 alias ed='$EDITOR'
 alias vi='$VISUAL'
 alias g='git'
-alias se='yazi-cd' # Search
-# alias c='yazi-cd'
+alias se='source yazi-cd' # Search
 alias в='exit'
 alias rm='echo "This is not the command you are looking for."; false'
 alias r='echo "This is not the command you are looking for."; false'

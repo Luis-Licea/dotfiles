@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+# Usage: source yazi-cd
+
+yazi-cd() {
+    local tmp cwd
+	  tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+	  command yazi "$@" --cwd-file="$tmp"
+	  IFS= read -r -d '' cwd < "$tmp"
+	  [[ "$cwd" != "$PWD" && -d "$cwd" ]] && builtin cd -- "$cwd" || return
+	  command rm -f -- "$tmp"
+}
+
+yazi-cd "$@"
