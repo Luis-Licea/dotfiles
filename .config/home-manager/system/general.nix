@@ -9,7 +9,7 @@
     # ./8bitdo.nix
     # ./dwl.nix
     # ./gnome.nix
-    # ./synology.nix
+    ./synology.nix
     ./ai.nix
     ./game.nix
     ./hyprland.nix
