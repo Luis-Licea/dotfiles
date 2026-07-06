@@ -1,36 +1,72 @@
 #!/usr/bin/env bash
 
+# Switch a keyboard in a time sensitive way.
+# Recent keyboards are switched to first.
+
 timeTreshhold=1000;
 
-function millis() {
-  date +%s%3N  
+# Return the current time in milliseconds.
+millis() {
+  date +%s%3N
 }
 
-currentMillis=$(millis)
-layouts=($(hyprctl getoption input:kb_layout -j | grep -Po '(?<="str": ")[\w,]+(?=", "set")' | tr ',' ' '))
-currentLayout=$(hyprctl devices -j  | grep -m1 -Po '(?<=active_layout_index": )\d')
-layoutCount=${#layouts[@]}
+cacheFile="/tmp/$(basename "$0").txt"
+layoutsOriginal=($(hyprctl getoption input:kb_layout -j | grep -Po '(?<="str": ")[\w,]+(?=", "set")' | tr ',' ' '))
 
-if [[ -f /tmp/language.txt ]]; then
-    read -r lastLayout lastMillis < /tmp/language.txt
-else
-    lastLayout=$(( (currentLayout + 1) % layoutCount))
-    lastMillis=$currentMillis
-fi
-
-if (( (lastMillis + timeTreshhold) < currentMillis )); then
-    # echo "second elapsed, using cached"
-    if (( currentLayout == lastLayout )); then
-        echo "$currentLayout $(millis)" > "/tmp/language.txt"
-        currentLayout=$(( (currentLayout + 1) % layoutCount ))
-    else
-        echo "$currentLayout $(millis)" > "/tmp/language.txt"
-        currentLayout=$lastLayout
+cacheLoad() {
+    if [[ -e $cacheFile ]]; then
+        read -r lastLayoutIndex difference lastSwitchTime joinedLayouts < "$cacheFile"
+        layouts=($(echo "$joinedLayouts" | tr ',' ' '))
+    else 
+        lastLayoutIndex=1
+        difference=$timeTreshhold
+        lastSwitchTime=$(( $(millis) - timeTreshhold ))
+        layouts=("${layoutsOriginal[@]}")
     fi
-else
-    #echo "second not elapsed, next"
-    currentLayout=$(( (currentLayout + 1) % layoutCount ))
-    echo "$currentLayout $(millis)" > "/tmp/language.txt"
-fi
 
-hyprctl switchxkblayout all "$currentLayout"
+}
+
+findLayoutIndex() {
+    index=-1
+    for i in "${!layoutsOriginal[@]}"; do
+        if [[ "${layoutsOriginal[$i]}" == "$1" ]]; then
+            index=$i
+            break  # Stop after finding the first match
+        fi
+    done
+    echo "$index"
+}
+
+switchLayout() {
+    if (( ${#layouts[@]} <= 1 )); then
+        return
+    fi
+    switchTime=$(millis)
+    difference=$((switchTime - lastSwitchTime))
+    lastSwitchTime=$switchTime
+    local layout
+    if ((difference >=timeTreshhold)); then
+        # Get the elment at lastLayoutIndex
+        layout=${layouts[$lastLayoutIndex]}
+        # Remove element at lastLayoutIndex
+        # Combine elements before index and elements after index
+        layouts=( "${layouts[@]:0:$lastLayoutIndex}" "${layouts[@]:$((lastLayoutIndex+1))}" )
+        lastLayoutIndex=1
+    else
+        lastLayoutIndex=$((++lastLayoutIndex % ${#layouts[@]}))
+        layout="${layouts[-1]}"  # Access the last element
+        unset 'layouts[-1]'    # Remove the last element (quotes required)   
+    fi
+    layouts=("$layout" "${layouts[@]}")
+    keyboardIndex=$(findLayoutIndex "$layout")
+    hyprctl switchxkblayout all "$keyboardIndex"
+}
+
+cacheSave() {
+    joinedLayouts=$(IFS=','; echo "${layouts[*]}")
+    echo "$lastLayoutIndex $difference $lastSwitchTime $joinedLayouts" > "$cacheFile"
+}
+
+cacheLoad
+switchLayout
+cacheSave
