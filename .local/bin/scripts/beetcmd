@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+
+# Print essentia information.
+essentia() {
+
+    local fields=(
+      ttle
+      danceability
+      danceable
+      artist
+      bpm
+      dynamic_complexity
+      genre_rosamerica
+      genre_rosamerica_cla
+      genre_rosamerica_dan
+      genre_rosamerica_hip
+      genre_rosamerica_jaz
+      genre_rosamerica_pop
+      genre_rosamerica_rhy
+      genre_rosamerica_roc
+      genre_rosamerica_spe
+      is_instrumental
+      mood_acoustic
+      mood_aggressive
+      mood_electronic
+      mood_happy
+      mood_party
+      mood_relaxed
+      mood_sad
+      mood_mirex
+      mood_mirex_cluster_1
+      mood_mirex_cluster_2
+      mood_mirex_cluster_3
+      mood_mirex_cluster_4
+      mood_mirex_cluster_5
+      timbre_bright
+    )
+
+    joinedFields=$(echo "${fields[*]}" | tr ' ' ',')
+    beet info -l -i "$joinedFields" "$@" | sed 's/genre_rosamerica/           genre/; s/mood_/     /'
+}
+
+# Show song lyrics.
+lyrics() {
+    beet info -i artist,title,lyrics "$@"
+}
+
+# Get a random file, show its essentia, and play it.
+random() {
+  local randomSong
+  randomSong=$(beet random --path)
+  echo "randomSong: $randomSong"
+  essentia "$randomSong"
+  beet play "$randomSong"
+
+}
+
+# Get a song's genres.
+genres() {
+    local joinedGenres=$(beet info -i genres "$@" | grep -Po '(?<=genres: ).*')
+    IFS=$'\n'; 
+    genreList=($(echo "$joinedGenres" | tr ';' '\n'))
+
+    for i in "${!genreList[@]}"; do
+      # Trim whitepsace.
+      genreList["$i"]=$(echo "${genreList[$i]}" | xargs)
+    done
+
+    echo "${genreList[*]}"
+}
+
+
+if [[ $# -le  0 || "$1" == '-h' || "$1" == '--help' ]] ; then
+  echo -e "Subcommands:"
+    help=$(cat "$0" | grep -Pzo '\n#.*\n\b[\w].*\b' | tr -d '\0')
+    echo "$help"
+  else
+    "$1" "${@:2}"
+fi
