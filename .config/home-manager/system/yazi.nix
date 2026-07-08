@@ -16,7 +16,8 @@
     # '';
   };
 
-  environment.systemPackages = [
-    pkgs.trash-cli # View files deleted by yazi.
+  environment.systemPackages = with pkgs; [
+    trash-cli # View files deleted by yazi.
+    zoxide # Easier cd naviagion.
   ];
 }
