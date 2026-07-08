@@ -113,16 +113,6 @@ fi
 
 [[ $(command -v starship) ]] && eval "$(starship init zsh)"
 [[ $(command -v direnv) ]] && eval "$(direnv hook zsh)"
+[[ $(command -v zoxide) ]] && eval "$(zoxide init zsh)" 
 
 export HISTFILE=/tmp/zsh_history
-
-# Syntax highlighting script name.
-ZSH_SYNTAX_HIGHLIGHTING="zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-# Possible installation directories.
-for installation_dir in '/usr/share' '/usr/share/zsh/plugins'; do
-    # If the directory and script exist:
-    if [ -f "$installation_dir/$ZSH_SYNTAX_HIGHLIGHTING" ]; then
-        # Add syntax highlighting.
-        source "$installation_dir/$ZSH_SYNTAX_HIGHLIGHTING"
-    fi
-done
