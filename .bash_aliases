@@ -9,6 +9,7 @@ unset IFS
 
 export VISUAL=codium
 export EDITOR=hx
+export GIT_EDITOR=$EDITOR
 if [[ -v SSH_CONNECTION ]]; then
     if [[ $(command -v hx) ]]; then
         export EDITOR=nvim
