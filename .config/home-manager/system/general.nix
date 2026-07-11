@@ -110,8 +110,13 @@
 
   system = {
     # Automate updating nixos channel.
-    autoUpgrade.enable = true;
-    autoUpgrade.allowReboot = true; # Reboots if kernel changes
+    autoUpgrade = {
+      enable = true;
+      persistent = true; # Catches up on missed upgrades if the system was off
+      dates = "17:00"; # Schedule time (systemd time format)
+      randomizedDelaySec = "45min"; # Prevents server overload
+      allowReboot = false; # Set to true if automatic reboots are desired
+    };
 
     # Copy the NixOS configuration file and link it from the resulting system
     # (/run/current-system/configuration.nix). This is useful in case you

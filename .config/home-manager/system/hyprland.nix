@@ -61,6 +61,10 @@
 
       fd # Friendly 'find' alternative
 
+      # Search
+      fzf # Fuzzy finder.
+      ripgrep # Search files.
+
       keepassxc
       wl-clipboard
 

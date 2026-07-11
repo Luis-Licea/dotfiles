@@ -14,12 +14,12 @@
     # ║   $ gpg-connect-agent reloadagent /bye                                    ║
     # ╚═══════════════════════════════════════════════════════════════════════════╝
     grab
-    pinentry-program ${config.services.gpg-agent.pinentryPackage}/bin/pinentry
+    pinentry-program ${config.services.gpg-agent.pinentry.package}/bin/pinentry
   '';
 
   services.gpg-agent = {
     enable = true;
-    pinentryPackage = pkgs.pinentry-gnome3;
+    pinentry.package = pkgs.pinentry-gnome3;
   };
 
   home.packages = with pkgs; [

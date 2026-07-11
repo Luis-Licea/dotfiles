@@ -35,10 +35,6 @@ let
     lm_sensors # `sensors` command.
     fastfetch
   ];
-  search = [
-    fzf # Fuzzy finder.
-    ripgrep # Search files.
-  ];
   utilities = [
     bashmount
     ddh
@@ -83,7 +79,6 @@ in
     # ++ browsers
     ++ networkMetrics
     ++ systemMetrics
-    ++ search
     ++ utilities
     ++ fileManagers
     ++ viewers
