@@ -99,9 +99,9 @@
   "cSpell.language": "en,es",
   "cSpell.userWords": [
     "Neovim",
-    "Nifti",
     "pagedown",
     "pageup",
+    "realpath",
     "unstage"
   ],
 
@@ -171,4 +171,13 @@
     "asvetliakov.vscode-neovim": 1
   },
   "vscode-neovim.neovimClean": true,
+  "vscode-neovim.afterInitConfig": [
+    "set clipboard=unnamedplus"
+  ],
+  "workbench.colorTheme": "Dark Modern",
+  "yaml.schemas": {
+    "file:///home/luis/.vscode-oss/extensions/Continue.continue/config-yaml-schema.json": [
+      ".continue/**/*.yaml"
+    ]
+  },
 }

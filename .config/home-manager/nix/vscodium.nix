@@ -11,6 +11,7 @@
       # alefragnani.project-manager
       asvetliakov.vscode-neovim
       christian-kohler.path-intellisense
+      continue.continue
       dbaeumer.vscode-eslint
       eamodio.gitlens
       kamadorueda.alejandra
