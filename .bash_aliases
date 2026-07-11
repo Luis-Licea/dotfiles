@@ -90,15 +90,16 @@ cdf(){
     [[ -v 1 ]] && {
         cd "$1" || exit
     }
+    local dir
     if git rev-parse --is-inside-work-tree 2> /dev/null; then
-        cd "$(find "$(git rev-parse --show-toplevel)" -type d -not -path '*/node_modules/*' -not -path '*/.git/*' | fzf)" || exit
+        dir=$(command find "$(git rev-parse --show-toplevel)" -type d -not -path '*/node_modules/*' -not -path '*/.git/*' -not -path '*/public/*' | fzf) && cd "$dir" || return
     else
-        cd "$(find ./* .config -type d | fzf)" || exit
+        dir=$(command find ./* .config -type d | fzf) && cd "$dir" || return
     fi
 }
 
 find-duplicates() {
-    find . ! -empty -type f -exec md5sum {} + | sort | uniq -w32 -dD
+    command find . ! -empty -type f -exec md5sum {} + | sort | uniq -w32 -dD
 }
 
 kpass() {
@@ -199,14 +200,17 @@ alias dotfilesui='repo_ui ~/.config/dotfiles/ ~ && git-summary ~/Documents -s'
 alias passbgit='repo_git ~/.local/share/pass/.backup/.git ~/.local/share/pass/.backup'
 alias passbgui='repo_ui ~/.local/share/pass/.backup/.git ~/.local/share/pass/.backup'
 
-alias e='exit'
 alias ed='$EDITOR'
-alias vi='$VISUAL'
+alias e='exit'
+alias find='echo "This is not the command you are looking for."; false'
 alias g='git'
-alias se='source yazi-cd' # Search
-alias в='exit'
-alias rm='echo "This is not the command you are looking for."; false'
+alias grep='echo "This is not the command you are looking for."; false'
+alias nvim='echo "This is not the command you are looking for."; false'
 alias r='echo "This is not the command you are looking for."; false'
+alias rm='echo "This is not the command you are looking for."; false'
+alias se='source yazi-cd' # Search
+alias vi='$VISUAL'
+alias в='exit'
 
 alias fixtime='sudo ntpd -qg' # ntpdate -s ntp.ubuntu.com; sudo hwclock -w
 alias gdiff='git fetch && git diff origin/master HEAD'
