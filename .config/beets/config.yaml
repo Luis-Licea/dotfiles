@@ -9,6 +9,8 @@ plugins:
   - lyrics
   - xtractor
   - types
+  - random
+  - play
 
 musicbrainz:
   genres: yes
@@ -25,7 +27,7 @@ missing:
     total: no
 
 play:
-    command: lollypop
+    command: mpv $args --playlist=$playlist
 
 replaygain:
     # [a]lbum [w]rite tag to file
@@ -38,19 +40,130 @@ lyrics:
     keep_synced: yes
     sources: [lrclib]
 
+# Danceability is not a very useful variable.
+# beet ls danceability:1.5.. danceability+ -f '$danceability - $bpm - $artist - $title'
+# beet ls danceability:0.1..1 danceability+ -f '$danceability - $dynamic_complexity - $bpm - $artist - $title'
 smartplaylist:
     relative_to: ~/SynologyDrive/Music/Playlists
     playlist_dir: ~/SynologyDrive/Music/Playlists
     forward_slash: no
     playlists:
+        #
+        # Mood
+        #
+      - name: Mood Acoustic 80-100 BPM.m3u
+        query: bpm:80..99  mood_acoustic:0.6.. bpm+  mood_acoustic-
+        #
+      - name: Mood Acoustic 100-140 BPM.m3u
+        query: bpm:99..137 mood_acoustic:0.6.. bpm+  mood_acoustic- # Not actually up to 140BPM.
+        #
+      - name: Mood Aggressive 80-100 BPM.m3u
+        query: bpm:80..99  mood_aggressive:0.6.. bpm+  mood_aggressive-
+        #
+      - name: Mood Aggressive 100-140 BPM.m3u
+        query: bpm:99..137 mood_aggressive:0.6.. bpm+  mood_aggressive- # Not actually up to 140BPM.
+        #
+      - name: Mood Electronic 80-100 BPM.m3u
+        query: bpm:80..99  mood_electornic:0.6.. bpm+  mood_electornic-
+        #
+      - name: Mood Electronic 100-140 BPM.m3u
+        query: bpm:99..137 mood_electornic:0.6.. bpm+  mood_electornic- # Not actually up to 140BPM.
+        #
+      - name: Mood Happy 80-100 BPM.m3u
+        query: bpm:80..99  mood_happy:0.6.. bpm+  mood_happy-
+        #
+      - name: Mood Happy 100-140 BPM.m3u
+        query: bpm:99..137 mood_happy:0.6.. bpm+  mood_happy- # Not actually up to 140BPM.
+        #
+      - name: Mood Sad 80-100 BPM.m3u
+        query: bpm:80..99  mood_sad:0.6.. bpm+  mood_sad-
+        #
+      - name: Mood Sad 100-140 BPM.m3u
+        query: bpm:99..137 mood_sad:0.6.. bpm+  mood_sad- # Not actually up to 140BPM.
+        #
+      - name: Mood Relaxed 80-100 BPM.m3u
+        query: bpm:80..99  mood_relaxed:0.6.. bpm+  mood_relaxed-
+        #
+      - name: Mood Relaxed 100-140 BPM.m3u
+        query: bpm:99..137 mood_relaxed:0.6.. bpm+  mood_relaxed- # Not actually up to 140BPM.
+        #
+        # Cluster
+        #
+      - name: Cluster 1 80-100 BPM.m3u
+        query: bpm:80..99 mood_mirex_cluster_1:0.6.. bpm+  mood_mirex_cluster_1-
+        #
+      - name: Cluster 1 100-140 BPM.m3u
+        query: bpm:99..137 mood_mirex_cluster_1:0.6.. bpm+  mood_mirex_cluster_1- # Not actually up to 140BPM.
+        #
+      - name: Cluster 2 80-100 BPM.m3u
+        query: bpm:80..99 mood_mirex_cluster_2:0.6.. bpm+  mood_mirex_cluster_2-
+        #
+      - name: Cluster 2 100-140 BPM.m3u
+        query: bpm:99..137 mood_mirex_cluster_2:0.6.. bpm+  mood_mirex_cluster_2- # Not actually up to 140BPM.
+        #
+      - name: Cluster 3 80-100 BPM.m3u
+        query: bpm:80..99 mood_mirex_cluster_3:0.6.. bpm+  mood_mirex_cluster_3-
+        #
+      - name: Cluster 3 100-140 BPM.m3u
+        query: bpm:99..137 mood_mirex_cluster_3:0.6.. bpm+  mood_mirex_cluster_3- # Not actually up to 140BPM.
+        #
+      - name: Cluster 4 80-100 BPM.m3u
+        query: bpm:80..99 mood_mirex_cluster_4:0.6.. bpm+  mood_mirex_cluster_4-
+        #
+      - name: Cluster 4 100-140 BPM.m3u
+        query: bpm:99..137 mood_mirex_cluster_4:0.6.. bpm+  mood_mirex_cluster_4- # Not actually up to 140BPM.
+        #
+      - name: Cluster 5 80-100 BPM.m3u
+        query: bpm:80..99 mood_mirex_cluster_5:0.6.. bpm+  mood_mirex_cluster_5-
+        #
+      - name: Cluster 5 100-140 BPM.m3u
+        query: bpm:99..137 mood_mirex_cluster_5:0.6.. bpm+  mood_mirex_cluster_5- # Not actually up to 140BPM.
+        #
+        # Genre (excluding Speech)
+        #
+      - name: Classical 80-100 BPM.m3u
+        query: bpm:80..99 genre_rosamerica_cla:0.3.. bpm+  genre_rosamerica_cla-
+        #
+      - name: Classical 100-140 BPM.m3u
+        query: bpm:99..137 genre_rosamerica_cla:0.3.. bpm+  genre_rosamerica_cla- # Not actually up to 140BPM.
+        # 
+      - name: Dance 80-100 BPM.m3u
+        query: bpm:80..99 genre_rosamerica_dan:0.6.. bpm+  genre_rosamerica_dan-
+        #
+      - name: Dance 100-140 BPM.m3u
+        query: bpm:99..137 genre_rosamerica_dan:0.6.. bpm+  genre_rosamerica_dan- # Not actually up to 140BPM.
+        #
+      - name: Hip-Hop 80-100 BPM.m3u
+        query: bpm:80..99 genre_rosamerica_hip:0.6.. bpm+  genre_rosamerica_hip-
+        #
+      - name: Hip-Hop 100-140 BPM.m3u
+        query: bpm:99..137 genre_rosamerica_hip:0.6.. bpm+  genre_rosamerica_hip- # Not actually up to 140BPM.
+        #
+      - name: Jazz 80-100 BPM.m3u
+        query: bpm:80..99 genre_rosamerica_jaz:0.3.. bpm+  genre_rosamerica_jaz-
+        #
+      - name: Jazz 100-140 BPM.m3u
+        query: bpm:99..137 genre_rosamerica_jaz:0.3.. bpm+  genre_rosamerica_jaz- # Not actually up to 140BPM.
+        #
+      - name: Pop 80-100 BPM.m3u
+        query: bpm:80..99 genre_rosamerica_pop:0.6.. bpm+  genre_rosamerica_pop-
+        #
+      - name: Pop 100-140 BPM.m3u
+        query: bpm:99..137 genre_rosamerica_pop:0.6.. bpm+  genre_rosamerica_pop- # Not actually up to 140BPM.
+        #
+      - name: Rhythm & Blues 80-100 BPM.m3u
+        query: bpm:80..99 genre_rosamerica_rhy:0.6.. bpm+  genre_rosamerica_rhy-
+        #
+      - name: Rhythm & Blues 100-140 BPM.m3u
+        query: bpm:99..137 genre_rosamerica_rhy:0.6.. bpm+  genre_rosamerica_rhy- # Not actually up to 140BPM.
+        #
       - name: Rock 80-100 BPM.m3u
-        query: bpm:80..99 genre_rosamerica_roc:0.6.. bpm+  genre_rosamerica_roc+
+        query: bpm:80..99 genre_rosamerica_roc:0.6.. bpm+  genre_rosamerica_roc-
         #
       - name: Rock 100-140 BPM.m3u
-        query: bpm:99..137 genre_rosamerica_roc:0.6.. bpm+  genre_rosamerica_roc+ # Not actually up to 140BPM.
+        query: bpm:99..137 genre_rosamerica_roc:0.6.. bpm+  genre_rosamerica_roc- # Not actually up to 140BPM.
         #
-      - name: BPM 000.m3u
-        query: bpm+
+        # BPM
         #
       - name: BPM 040-059.m3u
         query: bpm:40..59 bpm+
@@ -96,6 +209,7 @@ types:
   genre_rosamerica_spe: float
 
 # (cd ~/SynologyDrive/Music && beet -vv xt [query])
+# beet ls genre_rosamerica_roc:0.5 -f '$genre_rosamerica_roc - $artist - $title'
 xtractor:
   auto: no
   dry-run: no
@@ -245,7 +359,7 @@ xtractor:
       type: float
       required: yes
     # mirex
-    mood_mirex:
+    mood_mirex: # Cluster_1, Cluster_2, etc
       path: "highlevel.moods_mirex.value"
       type: string
       required: yes
@@ -296,3 +410,4 @@ xtractor:
           - /home/luis/.config/beets/essentia-extractor-svm_models-v2.1_beta5/voice_instrumental.history
     chromaprint:
       compute: 0
+
