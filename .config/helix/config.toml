@@ -3,6 +3,8 @@ theme = "onedark"
 [editor]
 bufferline = "multiple"
 rulers = [81, 121]
+trim-final-newlines = true
+trim-trailing-whitespace = true
 
 [editor.file-picker]
 # Whether to show hidde files.
@@ -36,4 +38,4 @@ t = ':sh setsid --fork kitty --working-directory  "%sh{dirname "%sh{pwd}/%{buffe
 # Delete and yank text to primary clipboard.
 d = ["yank_to_clipboard", "delete_selection_noyank"]
 # Copy to primary clipboard.
-y = ["yank", ":clipboard-yank"]   
+y = ["yank", ":clipboard-yank"]
