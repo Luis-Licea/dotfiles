@@ -4,7 +4,7 @@
 essentia() {
 
     local fields=(
-      ttle
+      title
       danceability
       danceable
       artist
@@ -58,7 +58,7 @@ random() {
 # Get a song's genres.
 genres() {
     local joinedGenres=$(beet info -i genres "$@" | grep -Po '(?<=genres: ).*')
-    IFS=$'\n'; 
+    IFS=$'\n';
     genreList=($(echo "$joinedGenres" | tr ';' '\n'))
 
     for i in "${!genreList[@]}"; do
