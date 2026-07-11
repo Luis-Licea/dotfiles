@@ -12,7 +12,7 @@
       "default": [" ", "  "]
     },
     "format-muted": "{icon} ",
-    "on-click": "~/.config/waybar/scripts/switch-sink.mjs",
+    "on-click": "~/.config/waybar/scripts/switch-sink.sh",
     "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle;",
     "on-click-right": "pwvucontrol"
   }
