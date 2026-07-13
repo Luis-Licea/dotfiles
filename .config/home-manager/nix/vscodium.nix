@@ -10,13 +10,16 @@
     profiles.default.extensions = with pkgs.vscode-extensions; [
       # alefragnani.project-manager
       asvetliakov.vscode-neovim
+      charliermarsh.ruff
       christian-kohler.path-intellisense
       continue.continue
       dbaeumer.vscode-eslint
       eamodio.gitlens
+      esbenp.prettier-vscode
       kamadorueda.alejandra
       mhutchie.git-graph
       # ms-python.debugpy
+      ms-python.python
       myriad-dreamin.tinymist
       redhat.vscode-yaml
       # rvest.vs-code-prettier-eslint
@@ -24,6 +27,7 @@
       # streetsidesoftware.code-spell-checker-spanish
       # surv.typst-math
       tamasfe.even-better-toml
+      timonwong.shellcheck
       tomoki1207.pdf
     ];
     # ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
