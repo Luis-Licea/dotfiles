@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import csv
-from datetime import datetime
+from datetime import datetime, date
 from pprint import pprint
 import xlsxwriter
 
@@ -77,28 +77,9 @@ def sort_category_groups(data):
 
     return sorted_data
 
-def write_workbook(data):
-    font_name = 'Calibry'
-    font_size = 12
-    months = "June and July 2026"
 
-    # Create an new Excel file and add a worksheet.
-    workbook = xlsxwriter.Workbook("TreasurerReport.xlsx")
+def income_and_expenses(workbook, data, months, bold, bold_center, decimal):
     worksheet = workbook.add_worksheet()
-
-    # Set global font and font size
-    workbook.formats[0].set_font_name(font_name)
-    workbook.formats[0].set_font_size(font_size)
-
-    # Add a bold format to use to highlight cells.
-    bold = workbook.add_format({"bold": True})
-    bold_center = workbook.add_format({ 'bold': True, 'align': 'center', 'valign': 'vcenter' })
-    center = workbook.add_format({ 'align': 'center', 'valign': 'vcenter' })
-    decimal = workbook.add_format({'num_format': '#,##0.00'})
-
-    # Insert an image.
-    # worksheet.insert_image("B5", "logo.png")
-
     worksheet.merge_range('A1:D1', f"Income and Expenses for {months}", bold_center)
 
     row = 1
@@ -134,6 +115,7 @@ def write_workbook(data):
     worksheet.set_column('C:C', 30) # Notes
     worksheet.set_column('D:D', None, decimal) # Amount
 
+def profit_summary(workbook, data, months, bold, bold_center, decimal):
     # Worksheet 2
     worksheet2 = workbook.add_worksheet()
 
@@ -151,7 +133,7 @@ def write_workbook(data):
     for category_group_name, category_group in data.items():
         # Categories
         for category_name, category in category_group.items():
-            col = 0
+            col = 0 # Reset column
             worksheet2.write(row, col, category_name, bold)
             col += 1
 
@@ -187,6 +169,76 @@ def write_workbook(data):
 
     worksheet2.set_column('A:A', 20) # Category
 
+
+def line_chart(workbook, transactions):
+    worksheet = workbook.add_worksheet()
+    chart = workbook.add_chart({"type": "line"})
+    date_format = workbook.add_format({"num_format": "dd/mm/yyyy"})
+
+    # Widen the first column to display the dates.
+    worksheet.set_column("A:A", 12)
+
+    # Some data to be plotted in the worksheet.
+    total = 0
+    row = 0
+    for transaction in reversed(transactions):
+        # date = parse_date(transaction['Date']).today()
+        date = parse_date(transaction['Date'])
+        total += transaction['Amount']
+
+        col = 0
+        worksheet.write(row, col, date, date_format)
+        col += 1
+        worksheet.write(row, col, total)
+        row += 1
+
+    # Write the date to the worksheet.
+
+    # Add a series to the chart.
+    chart.add_series(
+        {
+            "categories": f"=Sheet3!$A$1:$A${len(transactions)}",
+            "values": f"=Sheet3!$B$1:$B${len(transactions)}",
+        }
+    )
+
+    # Configure the X axis as a Date axis and set the max and min limits.
+    chart.set_x_axis(
+        {
+            "date_axis": True,
+            "min": parse_date(transactions[-1]['Date']),
+            "max": parse_date(transactions[0]['Date']),
+        }
+    )
+
+    # Turn off the legend.
+    chart.set_legend({"none": True})
+
+    # Insert the chart into the worksheet.
+    worksheet.insert_chart("D2", chart)
+
+
+def write_workbook(data, transactions):
+    font_name = 'Calibry'
+    font_size = 12
+    months = "June and July 2026"
+
+    # Create an new Excel file and add a worksheet.
+    workbook = xlsxwriter.Workbook("TreasurerReport.xlsx")
+
+    # Set global font and font size
+    workbook.formats[0].set_font_name(font_name)
+    workbook.formats[0].set_font_size(font_size)
+
+    # Add a bold format to use to highlight cells.
+    bold = workbook.add_format({"bold": True})
+    bold_center = workbook.add_format({ 'bold': True, 'align': 'center', 'valign': 'vcenter' })
+    decimal = workbook.add_format({'num_format': '#,##0.00'})
+
+    income_and_expenses(workbook, data, months, bold, bold_center, decimal)
+    profit_summary(workbook, data, months, bold, bold_center, decimal)
+    line_chart(workbook, transactions)
+
     workbook.close()
 
 if __name__ == '__main__':
@@ -202,18 +254,17 @@ if __name__ == '__main__':
     # print(data[0])
     # print(len(data))
     data = remove_splits(data)
-    data = get_transaction_in_time_range(data, start_date, end_date)
-    pprint(data)
+    data_range = get_transaction_in_time_range(data, start_date, end_date)
+    # pprint(data_range)
 
     # TODO: validate every transaction has a Category and Category_Group
     # income, expense = get_income_and_expenses(data)
     # pprint(income)
     # pprint(expense)
 
-    data = get_category_groups(data)
-    # pprint(data)
+    grouped_data = get_category_groups(data_range)
+    grouped_data = group_categories(grouped_data)
+    grouped_data = sort_category_groups(grouped_data)
+    pprint(grouped_data)
 
-    data = group_categories(data)
-    data = sort_category_groups(data)
-
-    write_workbook(data)
+    write_workbook(grouped_data, data)
