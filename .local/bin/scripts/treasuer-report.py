@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import csv
-from datetime import datetime, date
+from datetime import datetime
 from pprint import pprint
 import xlsxwriter
 
@@ -29,9 +29,16 @@ def parse_date(date_string):
 
 # Return transactions within the given time range.
 def get_transaction_in_time_range(data, start, end):
-    in_range = lambda date: start <= parse_date(date) <= end
+    def in_range(date):
+        return start <= parse_date(date) <= end
     data = [row for row in data if in_range(row['Date'])]
     return data
+
+# The report needs all transactions in the range to be categorized.
+def validate_category_groups_and_categories(transactions):
+    for transaction in transactions:
+        if not transaction.get('Category') or not transaction.get('Category_Group'):
+            raise ValueError(f'Transaction {transaction} has no Category')
 
 # Return the income and expense transactions.
 def get_income_and_expenses(data):
@@ -78,9 +85,9 @@ def sort_category_groups(data):
     return sorted_data
 
 
-def income_and_expenses(workbook, data, months, bold, bold_center, decimal):
+def income_and_expenses(workbook, data, label, bold, bold_center, decimal):
     worksheet = workbook.add_worksheet()
-    worksheet.merge_range('A1:D1', f"Income and Expenses for {months}", bold_center)
+    worksheet.merge_range('A1:D1', f"Income and Expenses {label}", bold_center)
 
     row = 1
     headers = ['', 'Notes', 'Payee', 'Amount']
@@ -94,7 +101,6 @@ def income_and_expenses(workbook, data, months, bold, bold_center, decimal):
     # Groups
     for category_group_name, category_group in data.items():
         worksheet.write(row, category_group_col, category_group_name, bold)
-        print(row, col, category_group_name)
         row += 1
 
         # Categories
@@ -115,11 +121,11 @@ def income_and_expenses(workbook, data, months, bold, bold_center, decimal):
     worksheet.set_column('C:C', 30) # Notes
     worksheet.set_column('D:D', None, decimal) # Amount
 
-def profit_summary(workbook, data, months, bold, bold_center, decimal):
+def profit_summary(workbook, data, label, bold, bold_center, decimal):
     # Worksheet 2
     worksheet2 = workbook.add_worksheet()
 
-    worksheet2.merge_range('A1:D1', f"Profit Summary for {months}", bold_center)
+    worksheet2.merge_range('A1:D1', f"Profit Summary {label}", bold_center)
     row = 1
 
     headers = ['Category', 'Payment', 'Deposit', 'Total']
@@ -170,35 +176,38 @@ def profit_summary(workbook, data, months, bold, bold_center, decimal):
     worksheet2.set_column('A:A', 20) # Category
 
 
-def line_chart(workbook, transactions):
+# Create a line chart for all the money earned. end_date can be None.
+def line_chart(workbook, transactions, end_date):
     worksheet = workbook.add_worksheet()
     chart = workbook.add_chart({"type": "line"})
-    date_format = workbook.add_format({"num_format": "dd/mm/yyyy"})
+    date_format = workbook.add_format({"num_format": "yyyy/mm/dd"})
 
     # Widen the first column to display the dates.
     worksheet.set_column("A:A", 12)
 
     # Some data to be plotted in the worksheet.
     total = 0
-    row = 0
+    # row = 0
+    dates = []
+    amounts = []
     for transaction in reversed(transactions):
-        # date = parse_date(transaction['Date']).today()
         date = parse_date(transaction['Date'])
+        if end_date and date > end_date:
+            continue
         total += transaction['Amount']
+        dates.append(date)
+        amounts.append(total)
 
-        col = 0
-        worksheet.write(row, col, date, date_format)
-        col += 1
-        worksheet.write(row, col, total)
-        row += 1
+    worksheet.write_column('A1', dates, date_format)
+    worksheet.write_column('B1', amounts)
 
     # Write the date to the worksheet.
 
     # Add a series to the chart.
     chart.add_series(
         {
-            "categories": f"=Sheet3!$A$1:$A${len(transactions)}",
-            "values": f"=Sheet3!$B$1:$B${len(transactions)}",
+            "categories": f"=Sheet3!$A$1:$A${len(dates)}",
+            "values": f"=Sheet3!$B$1:$B${len(amounts)}",
         }
     )
 
@@ -206,8 +215,8 @@ def line_chart(workbook, transactions):
     chart.set_x_axis(
         {
             "date_axis": True,
-            "min": parse_date(transactions[-1]['Date']),
-            "max": parse_date(transactions[0]['Date']),
+            "min": dates[0],
+            "max": dates[-1],
         }
     )
 
@@ -218,10 +227,9 @@ def line_chart(workbook, transactions):
     worksheet.insert_chart("D2", chart)
 
 
-def write_workbook(data, transactions):
-    font_name = 'Calibry'
+def write_workbook(data, transactions, label, end_date):
+    font_name = 'Calibri'
     font_size = 12
-    months = "June and July 2026"
 
     # Create an new Excel file and add a worksheet.
     workbook = xlsxwriter.Workbook("TreasurerReport.xlsx")
@@ -235,27 +243,33 @@ def write_workbook(data, transactions):
     bold_center = workbook.add_format({ 'bold': True, 'align': 'center', 'valign': 'vcenter' })
     decimal = workbook.add_format({'num_format': '#,##0.00'})
 
-    income_and_expenses(workbook, data, months, bold, bold_center, decimal)
-    profit_summary(workbook, data, months, bold, bold_center, decimal)
-    line_chart(workbook, transactions)
+    income_and_expenses(workbook, data, label, bold, bold_center, decimal)
+    profit_summary(workbook, data, label, bold, bold_center, decimal)
+    line_chart(workbook, transactions, end_date)
 
     workbook.close()
 
 if __name__ == '__main__':
-    start_date = parse_date("2026-06-01")
-    end_date = parse_date("2026-07-31")
-
     current_dir = Path(__file__).parent.resolve()
     csv_path = current_dir / './Frost-Business-Checking.csv'
 
+    # start_date = parse_date("2026-06-01")
+    # end_date = parse_date("2026-07-31")
+    # label = "for June and July 2026"
+
+    start_date = parse_date("2026-04-01")
+    end_date = parse_date("2026-05-31")
+    label = "for April and May 2026"
 
     data = read_csv(csv_path)
     data = parse_amounts(data)
+
     # print(data[0])
     # print(len(data))
     data = remove_splits(data)
     data_range = get_transaction_in_time_range(data, start_date, end_date)
     # pprint(data_range)
+    validate_category_groups_and_categories(data_range)
 
     # TODO: validate every transaction has a Category and Category_Group
     # income, expense = get_income_and_expenses(data)
@@ -267,4 +281,4 @@ if __name__ == '__main__':
     grouped_data = sort_category_groups(grouped_data)
     pprint(grouped_data)
 
-    write_workbook(grouped_data, data)
+    write_workbook(grouped_data, data, label, end_date)
