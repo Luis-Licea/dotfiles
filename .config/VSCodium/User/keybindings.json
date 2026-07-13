@@ -87,32 +87,27 @@
         "when": "textInputFocus && !suggestWidgetVisible && neovim.mode == normal",
         "command": "cursorPageUp",
     },
-    // {
-    //     // Disable because it conflicts with ctrl+j.
-    //     "key": "pagedown",
-    //     "when": "textInputFocus",
-    //     "command": "-cursorPageDown"
-    // },
-    // {
-    //     // Disable because it conflicts with ctrl+k.
-    //     "key": "pageup",
-    //     "command": "-cursorPageUp",
-    //     "when": "textInputFocus"
-    // },
 
     // Neovim keybindings.
     {
         // Telescope explore files.
-        "key": "[space] t e",
-        "when": "!terminalFocus && neovim.mode != insert && !sideBarFocus && !inQuickOpen && !isSnippetMode && !inDebugMode",
+        "key": "[space] f",
+        "when": "neovim.mode != insert && !terminalFocus && !sideBarFocus && !inQuickOpen && !isSnippetMode && !inDebugMode && !inSettingsJSONEditor && !inSettingsEditor && !inSettingsSearch",
         "command": "workbench.action.quickOpen",
     },
     {
         // Telescope list matches.
-        "key": "[space] t l",
-        "when": "!terminalFocus && neovim.mode != insert && !sideBarFocus && !inQuickOpen && !isSnippetMode && !inDebugMode",
-        "command": "workbench.action.experimental.quickTextSearch",
+        "key": "[space] /",
+        "when": "neovim.mode != insert && !terminalFocus && !sideBarFocus && !inQuickOpen && !isSnippetMode && !inDebugMode && !inSettingsJSONEditor && !inSettingsEditor && !inSettingsSearch",
+        "command": "workbench.action.quickTextSearch",
     },
+    {
+        // Telescope list matches.
+        "key": "[space] b",
+        "when": "neovim.mode != insert && !terminalFocus && !sideBarFocus && !inQuickOpen && !isSnippetMode && !inDebugMode && !inSettingsJSONEditor && !inSettingsEditor && !inSettingsSearch",
+        "command": "workbench.action.showAllEditorsByMostRecentlyUsed",
+    },
+
     // Neovim: Git
     {
         // Git difference.
@@ -155,20 +150,19 @@
         "key": "[space] [ c",
         "when": "textCompareEditorVisible && isInDiffEditor && neovim.mode != insert",
         "command": "workbench.action.compareEditor.previousChange"
-
     },
     
     // Spelling.
     {
         // Spelling suggestion next.
         "key": "[space] ] s",
-        "when": "!terminalFocus && neovim.mode != insert && neovim.mode != visual && !sideBarFocus && !inQuickOpen && !isSnippetMode && !inDebugMode",
+        "when": "editorFocus && neovim.mode == normal",
         "command": "cSpell.goToNextSpellingIssue"
     },
     {
         // Spelling suggestion previous.
         "key": "[space] [ s",
-        "when": "!terminalFocus && neovim.mode != insert && neovim.mode != 'operator-pending' && !sideBarFocus && !inQuickOpen && !isSnippetMode && !inDebugMode",
+        "when": "editorFocus && neovim.mode == normal",
         "command": "cSpell.goToPreviousSpellingIssue"
     },
     

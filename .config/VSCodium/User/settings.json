@@ -32,11 +32,15 @@
   "window.enableMenuBarMnemonics": false,
   // Do not show menu bar at startup.
   "window.menuBarVisibility": "hidden",
+  // Set the color theme.
+  "workbench.colorTheme": "Dark Modern",
   // File extension associations.
   "workbench.editorAssociations": {
     "*.drawio.png": "hediet.vscode-drawio",
     "*.drawio.svg": "hediet.vscode-drawio"
   },
+  // Remove trailing whitespace.
+  "files.trimTrailingWhitespace": true,
   // Do not watch, show, or search these directories.
   "files.watcherExclude": {
     "**/.git/objects/**": true,
@@ -121,6 +125,11 @@
   "[scss]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.wordWrap": "bounded"
+  },
 
   //  Open pdf previews on a tab.
   "latex-workshop.view.pdf.viewer": "tab",
@@ -146,7 +155,7 @@
 
   // Code Runner.
   "code-runner.saveFileBeforeRun": true,
-  
+
   // Git graph.
   "git.showCommitInput": false,
   "git.showActionButton": false,
@@ -157,6 +166,13 @@
   "gitlens.codeLens.enabled": false,
   "gitlens.statusBar.enabled": false,
   "gitlens.defaultDateStyle": "absolute",
+
+  // Continue
+  "yaml.schemas": {
+    "file:///home/luis/.vscode-oss/extensions/Continue.continue/config-yaml-schema.json": [
+      ".continue/**/*.yaml"
+    ]
+  },
 
   // // CCLS path to headers. The include commands should match the Makefile.
   // "ccls.clang.extraArgs": [
@@ -174,10 +190,4 @@
   "vscode-neovim.afterInitConfig": [
     "set clipboard=unnamedplus"
   ],
-  "workbench.colorTheme": "Dark Modern",
-  "yaml.schemas": {
-    "file:///home/luis/.vscode-oss/extensions/Continue.continue/config-yaml-schema.json": [
-      ".continue/**/*.yaml"
-    ]
-  },
 }
