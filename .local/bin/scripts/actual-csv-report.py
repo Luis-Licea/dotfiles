@@ -1,10 +1,14 @@
-#!/usr/bin/env python3
+#!/usr/bin/env cached-nix-shell
+#!nix-shell -p python3 python313Packages.xlsxwriter -i python3
 from pathlib import Path
 import csv
-from datetime import datetime
+from datetime import datetime, date
 from pprint import pprint
 import xlsxwriter
+from argparse import ArgumentParser
 
+FONT_SIZE = 12
+FONT_NAME = 'Open Sans Semibold'
 
 def read_csv(csv_path):
     # Reading as a dictionary
@@ -34,8 +38,12 @@ def get_transaction_in_time_range(data, start, end):
     data = [row for row in data if in_range(row['Date'])]
     return data
 
-# The report needs all transactions in the range to be categorized.
 def validate_category_groups_and_categories(transactions):
+    """
+    Validate every transaction has a Category and Category_Group
+
+    The report needs all transactions in the range to be categorized.
+    """
     for transaction in transactions:
         if not transaction.get('Category') or not transaction.get('Category_Group'):
             raise ValueError(f'Transaction {transaction} has no Category')
@@ -191,11 +199,11 @@ def line_chart(workbook, transactions, end_date):
     dates = []
     amounts = []
     for transaction in reversed(transactions):
-        date = parse_date(transaction['Date'])
-        if end_date and date > end_date:
+        transaction_date = parse_date(transaction['Date'])
+        if end_date and transaction_date > end_date:
             continue
         total += transaction['Amount']
-        dates.append(date)
+        dates.append(transaction_date)
         amounts.append(total)
 
     worksheet.write_column('A1', dates, date_format)
@@ -211,14 +219,19 @@ def line_chart(workbook, transactions, end_date):
         }
     )
 
+    num_font = {'name': FONT_NAME, 'size': FONT_SIZE}
     # Configure the X axis as a Date axis and set the max and min limits.
     chart.set_x_axis(
         {
             "date_axis": True,
             "min": dates[0],
             "max": dates[-1],
+            "num_font": num_font
+
         }
     )
+
+    chart.set_y_axis({ "num_font": num_font })
 
     # Turn off the legend.
     chart.set_legend({"none": True})
@@ -227,17 +240,12 @@ def line_chart(workbook, transactions, end_date):
     worksheet.insert_chart("D2", chart)
 
 
-def write_workbook(data, transactions, label, end_date):
-    # font_name = 'Calibri'
-    font_name = 'Open Sans Semibold'
-    font_size = 12
+def write_workbook(file_name: str, data, transactions, label: str, end_date):
+    options = {'default_format_properties': {'font_size': FONT_SIZE, 'font_name': FONT_NAME}}
 
     # Create an new Excel file and add a worksheet.
-    workbook = xlsxwriter.Workbook("TreasurerReport.xlsx")
+    workbook = xlsxwriter.Workbook(file_name, options=options)
 
-    # Set global font and font size
-    workbook.formats[0].set_font_name(font_name)
-    workbook.formats[0].set_font_size(font_size)
 
     # Add a bold format to use to highlight cells.
     bold = workbook.add_format({"bold": True})
@@ -251,18 +259,23 @@ def write_workbook(data, transactions, label, end_date):
     workbook.close()
 
 if __name__ == '__main__':
-    current_dir = Path(__file__).parent.resolve()
-    csv_path = current_dir / './Frost-Business-Checking.csv'
+    parser = ArgumentParser(description="Generate an income/expense report")
+    parser.add_argument('-c', '--csv', metavar='CSV_FILE', type=Path, default='./Frost-Business-Checking.csv',
+                        help='The path to the CSV file exported from actual-budget (default: %(default)s)')
+    parser.add_argument('-r', '--range', nargs=2, metavar=('START_DATE', 'END_DATE'), type=datetime.fromisoformat, default=(datetime(2026, 6, 1), datetime(2026, 7, 31)),
+                        help='The report date range in YYYY-MM-DD format (default: 2026-06-01 2026-07-31)')
+    parser.add_argument('-o', '--output', type=Path, default='Treasurer report',
+                        help='The path to the output file (default: %(default)s)')
 
-    start_date = parse_date("2026-06-01")
-    end_date = parse_date("2026-07-31")
-    label = "for June and July 2026"
+    args = parser.parse_args()
 
-    #start_date = parse_date("2026-04-01")
-    #end_date = parse_date("2026-05-31")
-    #label = "for April and May 2026"
+    start_date = args.range[0]
+    end_date = args.range[1]
+    #label = "from June 1 2026 to July 31 2026"
+    label = f"from {start_date:%B %-d %Y} to {end_date:%B %-d %Y}"
+    file_name = f"{args.output} {label}.xlsx"
 
-    data = read_csv(csv_path)
+    data = read_csv(args.csv)
     data = parse_amounts(data)
 
     # print(data[0])
@@ -272,7 +285,6 @@ if __name__ == '__main__':
     # pprint(data_range)
     validate_category_groups_and_categories(data_range)
 
-    # TODO: validate every transaction has a Category and Category_Group
     # income, expense = get_income_and_expenses(data)
     # pprint(income)
     # pprint(expense)
@@ -282,4 +294,4 @@ if __name__ == '__main__':
     grouped_data = sort_category_groups(grouped_data)
     pprint(grouped_data)
 
-    write_workbook(grouped_data, data, label, end_date)
+    write_workbook(file_name, grouped_data, data, label, end_date)
