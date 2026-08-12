@@ -259,11 +259,13 @@ def write_workbook(file_name: str, data, transactions, label: str, end_date):
     workbook.close()
 
 if __name__ == '__main__':
+    start_date_str = '2026-06-01'
+    end_date_str = '2026-07-31'
     parser = ArgumentParser(description="Generate an income/expense report")
     parser.add_argument('-c', '--csv', metavar='CSV_FILE', type=Path, default='./Frost-Business-Checking.csv',
                         help='The path to the CSV file exported from actual-budget (default: %(default)s)')
-    parser.add_argument('-r', '--range', nargs=2, metavar=('START_DATE', 'END_DATE'), type=datetime.fromisoformat, default=(datetime(2026, 6, 1), datetime(2026, 7, 31)),
-                        help='The report date range in YYYY-MM-DD format (default: 2026-06-01 2026-07-31)')
+    parser.add_argument('-r', '--range', nargs=2, metavar=('START_DATE', 'END_DATE'), type=datetime.fromisoformat, default=(parse_date(start_date_str), parse_date(end_date_str)),
+                        help=f'The report date range in YYYY-MM-DD format (default: {start_date_str} {end_date_str})')
     parser.add_argument('-o', '--output', type=Path, default='Treasurer report',
                         help='The path to the output file (default: %(default)s)')
 
