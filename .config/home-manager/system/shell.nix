@@ -31,7 +31,7 @@
   # be either a full system path or a shell package. This must not be a store
   # path, since the path is used outside the store (in particular in
   # /etc/passwd).
-  users.defaultUserShell = pkgs.zsh;
+  users.defaultUserShell = pkgs.nushell;
 
   # Enable users to log in with Bash, ZSh, and Nushell shells in GDM.
   environment.shells = with pkgs; [

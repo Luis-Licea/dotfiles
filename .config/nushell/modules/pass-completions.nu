@@ -1,5 +1,5 @@
 def pass_completions_directory [] {
-    let directory = $env.PASSWORD_STORE_DIR
+    mut directory = $env.PASSWORD_STORE_DIR
     if ($directory | is-empty) {
         $directory = (^realpath ~/.password-store/) + "/"
     }
@@ -8,7 +8,7 @@ def pass_completions_directory [] {
 
 def "nu-complete pass-files" [] {
     ^find (pass_completions_directory) -name "*.gpg" -type f
-        | lines 
+        | lines
         | each {|it| ($it | str replace (pass_completions_directory) "" | str replace ".gpg" "") }
 }
 
@@ -16,7 +16,7 @@ def "nu-complete pass-directories" [] {
     ^find (pass_completions_directory) -name ".git" -prune -o -type d -print
         | lines
         | each {|it| ($it | str replace (pass_completions_directory) "") }
-        | filter { |it| ($it | is-empty) == false }
+        | where ($it | is-empty) == false
 }
 
 # List subfolder password names

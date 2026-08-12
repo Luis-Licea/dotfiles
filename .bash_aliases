@@ -123,6 +123,11 @@ kpass-add() {
     printf "%s\n%s" "$db_password" "$entry_password" | keepassxc-cli add ~/Documents/Vault.kdbx "${@:1: -1}" -p
 }
 
+luis() {
+    cd ~/Projects/GitHub/luisliceatorres.com || return
+    nix-shell .
+}
+
 ################################################################################
 # Aliases.
 ################################################################################

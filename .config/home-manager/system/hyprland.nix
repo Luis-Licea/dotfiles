@@ -35,7 +35,8 @@
 
       # Music
       eartag
-      media-downloader # Yt-dlp front-end
+      parabolic
+
       lollypop # Music player
       lrcget # Synced lyrics downloader
 

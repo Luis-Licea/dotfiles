@@ -27,6 +27,7 @@
       # streetsidesoftware.code-spell-checker-spanish
       # surv.typst-math
       tamasfe.even-better-toml
+      thenuprojectcontributors.vscode-nushell-lang
       timonwong.shellcheck
       tomoki1207.pdf
     ];

@@ -277,24 +277,26 @@ $env.config = {
       completer: null # check 'carapace_completer' above as an example
     }
   }
-  filesize: {
-    metric: true # true => KB, MB, GB (ISO standard), false => KiB, MiB, GiB (Windows standard)
-    format: "auto" # b, kb, kib, mb, mib, gb, gib, tb, tib, pb, pib, eb, eib, zb, zib, auto
-  }
   cursor_shape: {
     emacs: line # block, underscore, line, blink_block, blink_underscore, blink_line (line is the default)
     vi_insert: block # block, underscore, line , blink_block, blink_underscore, blink_line (block is the default)
     vi_normal: underscore # block, underscore, line, blink_block, blink_underscore, blink_line (underscore is the default)
   }
   color_config: $dark_theme   # if you want a light theme, replace `$dark_theme` to `$light_theme`
-  use_grid_icons: true
-  footer_mode: "25" # always, never, number_of_rows, auto
   float_precision: 2 # the precision for displaying floats in tables
   # buffer_editor: "emacs" # command that will be used to edit the current line buffer with ctrl+o, if unset fallback to $env.EDITOR and $env.VISUAL
   use_ansi_coloring: true
   bracketed_paste: true # enable bracketed paste, currently useless on windows
   edit_mode: vi # emacs, vi
-  shell_integration: true # enables terminal markers and a workaround to arrow keys stop working issue
+  shell_integration: {
+    osc2: true       # Abbreviates path, sets tab/window title
+    osc7: true       # Communicates path to terminal (helpful for new tabs)
+    osc8: true       # Shows clickable links in `ls` output
+    osc9_9: false    # ConEmu-style path communication
+    osc133: true     # Generic shell integration markers (prompt start/end, execution status)
+    osc633: true     # VS Code specific integration
+    reset_application_mode: true # Helps with SSH compatibility1
+  }
   render_right_prompt_on_last_line: false # true or false to enable or disable right prompt to be rendered on last line of the prompt.
 
   hooks: {
@@ -543,7 +545,7 @@ $env.config = {
 # Preferred editor for local and remote sessions
 ################################################################################
 if ($env.SSH_CONNECTION? | is-empty) {
-    $env.EDITOR = nvim
+    $env.EDITOR = 'hx'
 } else {
     let executables = (which nvim vim vi nano emacs);
     $env.EDITOR = $executables.0.path?;
@@ -558,14 +560,7 @@ $env.PAGER = $pagers.0.path;
 ################################################################################
 # Disable loading Ranger's global configuration files because custom
 # configurations are provided.
-$env.RANGER_LOAD_DEFAULT_RC = FALSE
-
-################################################################################
-# Lynx Browser.
-################################################################################
-
-$env.LYNX_CFG = $"($env.HOME)/.config/lynx/lynx.cfg"
-$env.LYNX_LSS = $"($env.HOME)/.config/lynx/lynx.lss"
+$env.RANGER_LOAD_DEFAULT_RC = 'FALSE'
 
 ################################################################################
 # Functions.
@@ -682,6 +677,11 @@ def rsscratch [] {
     nvim rsscratch/src/main.rs;
 }
 
+def --env luis [] {
+    cd ~/Projects/GitHub/luisliceatorres.com
+    nix-shell .
+}
+
 ################################################################################
 # Import completions, functions, and aliases.
 ################################################################################
@@ -693,39 +693,43 @@ use ~/.config/nushell/modules/pass-completions.nu *;
 # Aliases.
 ################################################################################
 
-alias alacrittyconfig = nvim ~/.config/alacritty/alacritty.yml
-alias awesomeconfig = nvim ~/.config/awesome/rc.lua
-alias bashconfig = nvim ~/.bashrc
-alias cppmanconfig = nvim ~/.config/cppman/cppman.cfg
-alias doomconfig = nvim ~/.config/doom/config.el
-alias dwlconfig = nvim ~/.config/dwl/
-alias emacsconfig = nvim ~/.config/doom/init.el
-alias gitconfig = nvim ~/.config/git/config
-alias lynxconfig = nvim .config/lynx/lynx.cfg
-alias mostconfig = nvim ~/.config/mostrc
-alias mpdconfig = nvim ~/.config/mpd/mpd.conf
-alias mpvconfig = nvim ~/.config/mpv
-alias ncmpcppconfig = nvim ~/.config/ncmpcpp/
-alias neomuttconfig = nvim ~/.config/mutt/
-alias neomuttmsmtpconfig = nvim ~/.config/msmtp/config
-alias newsboatconfig = nvim ~/.config/newsboat/
-alias nuconfig = nvim ~/.config/nushell/config.nu
-alias nuconfigdir = nvim ~/.config/nushell
-alias nvimconfig = nvim ~/.config/nvim/init.lua
-alias nvimpagerconfig = nvim ~/.config/nvimpager/init.vim
+def ed [...args] {
+  hx ...$args
+}
+
+alias alacrittyconfig = ed ~/.config/alacritty/alacritty.yml
+alias awesomeconfig = ed .config/awesome/rc.lua
+alias bashconfig = ed .bashrc
+alias cppmanconfig = ed .config/cppman/cppman.cfg
+alias doomconfig = ed .config/doom/config.el
+alias dwlconfig = ed .config/dwl/
+alias emacsconfig = ed .config/doom/init.el
+alias gitconfig = ed .config/git/config
+alias lynxconfig = ed onfig/lynx/lynx.cfg
+alias mostconfig = ed .config/mostrc
+alias mpdconfig = ed .config/mpd/mpd.conf
+alias mpvconfig = ed .config/mpv
+alias ncmpcppconfig = ed .config/ncmpcpp/
+alias neomuttconfig = ed .config/mutt/
+alias neomuttmsmtpconfig = ed .config/msmtp/config
+alias newsboatconfig = ed .config/newsboat/
+alias nuconfig = ed .config/nushell/config.nu
+alias nuconfigdir = ed .config/nushell
+alias nvimconfig = ed .config/nvim/init.lua
+alias nvimpagerconfig = ed .config/nvimpager/init.vim
 alias nvimswap = cd ~/.local/share/nvim/swap/
-alias picomconfig = nvim ~/.config/picom/picom.conf
-alias qtileconfig = nvim ~/.config/qtile/config.py
+alias picomconfig = ed .config/picom/picom.conf
+alias qtileconfig = ed .config/qtile/config.py
 alias rangercache = cd ~/.cache/ranger/
-alias rangerconfig = nvim ~/.config/ranger/
-alias roficonfig = nvim ~/.config/rofi/config.rasi
-alias shellconfig = nvim ~/.bash_aliases
-alias vimbconfig = nvim ~/.config/vimb/config
-alias vscodiumconfig = nvim ~/.config/VSCodium/User/
-alias waybarconfig = nvim ~/.config/waybar/
-alias zathuraconfig = nvim ~/.config/zathura/zathurarc
-alias zictconfig = nvim ~/.config/zict/zict.bash
-alias zshconfig = nvim ~/.config/zsh/.zshrc
+alias rangerconfig = ed .config/ranger/
+alias roficonfig = ed .config/rofi/config.rasi
+alias shellconfig = ed .bash_aliases
+alias vimbconfig = ed .config/vimb/config
+alias vscodiumconfig = ed .config/VSCodium/User/
+alias waybarconfig = ed .config/waybar/
+alias zathuraconfig = ed .config/zathura/zathurarc
+alias zictconfig = ed .config/zict/zict.bash
+alias zshconfig = ed .config/zsh/.zshrc
 
 alias passconfig = cd $"($env.HOME)/.local/share/pass"
 alias passbackup = cp -viur $"($env.HOME)/.local/share/pass/*" /run/user/1000/5bfbfc95be7243f8/primary/pass/
@@ -817,3 +821,13 @@ alias fixtime = sudo ntpd -qg
 
 # Only enter SSH password once.
 # keychain --quiet --eval id_rsa > /dev/null
+
+def --env se [...args] {
+	let tmp = (mktemp -t "yazi-cwd.XXXXXX")
+	^yazi ...$args --cwd-file $tmp
+	let cwd = (open $tmp)
+	if $cwd != $env.PWD and ($cwd | path exists) {
+		cd $cwd
+	}
+	rm -fp $tmp
+}
