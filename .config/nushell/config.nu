@@ -682,6 +682,13 @@ def --env luis [] {
     nix-shell .
 }
 
+
+def --env real-estate [] {
+    cd ~/Projects/real-estate
+    nix-shell .
+}
+
+
 ################################################################################
 # Import completions, functions, and aliases.
 ################################################################################
@@ -698,38 +705,38 @@ def ed [...args] {
 }
 
 alias alacrittyconfig = ed ~/.config/alacritty/alacritty.yml
-alias awesomeconfig = ed .config/awesome/rc.lua
-alias bashconfig = ed .bashrc
-alias cppmanconfig = ed .config/cppman/cppman.cfg
-alias doomconfig = ed .config/doom/config.el
-alias dwlconfig = ed .config/dwl/
-alias emacsconfig = ed .config/doom/init.el
-alias gitconfig = ed .config/git/config
-alias lynxconfig = ed onfig/lynx/lynx.cfg
-alias mostconfig = ed .config/mostrc
-alias mpdconfig = ed .config/mpd/mpd.conf
-alias mpvconfig = ed .config/mpv
-alias ncmpcppconfig = ed .config/ncmpcpp/
-alias neomuttconfig = ed .config/mutt/
-alias neomuttmsmtpconfig = ed .config/msmtp/config
-alias newsboatconfig = ed .config/newsboat/
-alias nuconfig = ed .config/nushell/config.nu
-alias nuconfigdir = ed .config/nushell
-alias nvimconfig = ed .config/nvim/init.lua
-alias nvimpagerconfig = ed .config/nvimpager/init.vim
+alias awesomeconfig = ed ~/.config/awesome/rc.lua
+alias bashconfig = ed ~/.bashrc
+alias cppmanconfig = ed ~/.config/cppman/cppman.cfg
+alias doomconfig = ed ~/.config/doom/config.el
+alias dwlconfig = ed ~/.config/dwl/
+alias emacsconfig = ed ~/.config/doom/init.el
+alias gitconfig = ed ~/.config/git/config
+alias lynxconfig = ed ~/.config/lynx/lynx.cfg
+alias mostconfig = ed ~/.config/mostrc
+alias mpdconfig = ed ~/.config/mpd/mpd.conf
+alias mpvconfig = ed ~/.config/mpv
+alias ncmpcppconfig = ed ~/.config/ncmpcpp/
+alias neomuttconfig = ed ~/.config/mutt/
+alias neomuttmsmtpconfig = ed ~/.config/msmtp/config
+alias newsboatconfig = ed ~/.config/newsboat/
+alias nuconfig = ed ~/.config/nushell/config.nu
+alias nuconfigdir = ed ~/.config/nushell
+alias nvimconfig = ed ~/.config/nvim/init.lua
+alias nvimpagerconfig = ed ~/.config/nvimpager/init.vim
 alias nvimswap = cd ~/.local/share/nvim/swap/
-alias picomconfig = ed .config/picom/picom.conf
-alias qtileconfig = ed .config/qtile/config.py
+alias picomconfig = ed ~/.config/picom/picom.conf
+alias qtileconfig = ed ~/.config/qtile/config.py
 alias rangercache = cd ~/.cache/ranger/
-alias rangerconfig = ed .config/ranger/
-alias roficonfig = ed .config/rofi/config.rasi
-alias shellconfig = ed .bash_aliases
-alias vimbconfig = ed .config/vimb/config
-alias vscodiumconfig = ed .config/VSCodium/User/
-alias waybarconfig = ed .config/waybar/
-alias zathuraconfig = ed .config/zathura/zathurarc
-alias zictconfig = ed .config/zict/zict.bash
-alias zshconfig = ed .config/zsh/.zshrc
+alias rangerconfig = ed ~/.config/ranger/
+alias roficonfig = ed ~/.config/rofi/config.rasi
+alias shellconfig = ed ~/.bash_aliases
+alias vimbconfig = ed ~/.config/vimb/config
+alias vscodiumconfig = ed ~/.config/VSCodium/User/
+alias waybarconfig = ed ~/.config/waybar/
+alias zathuraconfig = ed ~/.config/zathura/zathurarc
+alias zictconfig = ed ~/.config/zict/zict.bash
+alias zshconfig = ed ~/.config/zsh/.zshrc
 
 alias passconfig = cd $"($env.HOME)/.local/share/pass"
 alias passbackup = cp -viur $"($env.HOME)/.local/share/pass/*" /run/user/1000/5bfbfc95be7243f8/primary/pass/
