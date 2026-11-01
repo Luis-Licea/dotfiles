@@ -18,7 +18,7 @@
       esbenp.prettier-vscode
       kamadorueda.alejandra
       mhutchie.git-graph
-      # ms-python.debugpy
+      ms-python.debugpy
       ms-python.python
       myriad-dreamin.tinymist
       redhat.vscode-yaml
