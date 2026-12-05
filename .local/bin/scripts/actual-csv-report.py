@@ -98,7 +98,7 @@ def income_and_expenses(workbook, data, label, bold, bold_center, decimal):
     worksheet.merge_range('A1:D1', f"Income and Expenses {label}", bold_center)
 
     row = 1
-    headers = ['', 'Notes', 'Payee', 'Amount']
+    headers = ['', 'Notes', 'Payer/Payee', 'Amount']
     for col, header in enumerate(headers):
         worksheet.write(row, col, header, bold_center)
     row += 1
@@ -136,7 +136,7 @@ def profit_summary(workbook, data, label, bold, bold_center, decimal):
     worksheet2.merge_range('A1:D1', f"Profit Summary {label}", bold_center)
     row = 1
 
-    headers = ['Category', 'Payment', 'Deposit', 'Total']
+    headers = ['Category', 'Income', 'Expense', 'Total']
     for col, header in enumerate(headers):
         worksheet2.write(row, col, header, bold_center)
     row += 1
