@@ -1,29 +1,35 @@
-#!/usr/bin/env bash
+#!/usr/bin/env nu
 
-OPTIONS=(--scan-intent Document --progress -d 'airscan:w1:Canon MG3200 series')
-DATE=$(date -u '+%Y-%m-%d %H-%M-%S')
+# const device = 'airscan:w1:Canon MG3200 series'
+# const options = ['--scan-intent', 'Document', '--progress', '-d' $device]
+const device = 'pixma:04A91762_313F5D'
+const options = [--resolution 300 --progress -d $device]
 
-png() {
-    scanimage "${OPTIONS[@]}" --output "$DATE.png" "$@"
+def timestamp [] {
+    ^date -u '+%Y-%m-%d %H-%M-%S'
 }
 
-pdf() {
-    scanimage "${OPTIONS[@]}" --format pdf --batch="$DATE.pdf" --batch-prompt "$@"
+def main [] {
+    print (help main)
+    scanimage ...$options -h
 }
 
-photo() {
-    png --resolution 600 --scan-intent Photo "$@"
+# Scan and save file as a PNG
+def --wrapped "main png" [...args] {
+    scanimage ...$options --output $"(timestamp).png" ...$args
 }
 
-check() {
-    png -x 153  -y 70 "$@"
+# Scan multiple files and save them as a single PDF
+def "main pdf" [...args] {
+    scanimage ...$options --format pdf --batch=$"(timestamp).pdf" --batch-prompt ...$args
 }
 
-if [[ $1 = "-h" || $1 = "--help" ]]; then
-    echo "Commands:"
-    declare -F | sed "s/^declare -f/ /"
-    scanimage "${OPTIONS[@]}" -h
-else
-    "$1" "${@:2}"
-fi
+# Scan and save file as high resolution PNG
+def "main photo" [...args] {
+    main png --resolution 600 ...$args
+}
 
+# Scan, crop, and save a check as a PNG
+def "main check" [...args] {
+    main png -x 153  -y 70 ...$args
+}
