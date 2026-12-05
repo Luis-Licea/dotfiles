@@ -45,6 +45,8 @@
     tmpfsSize = "%80";
   };
 
+  boot.loader.systemd-boot.configurationLimit = 8;
+
   # Might need to `rfkill unblock bluetooth`.
   hardware = {
     # Enable proprietary blobs to avoid choppy Bluetooth.

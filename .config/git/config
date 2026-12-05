@@ -247,3 +247,5 @@
     wt = worktree
     wtls = worktree list
     wtmv = worktree move
+[init]
+	defaultBranch = master

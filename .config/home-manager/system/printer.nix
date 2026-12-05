@@ -11,9 +11,10 @@
       openFirewall = true; # Open UPD port 5353 to discover WiFi printer.
     };
   };
-  hardware.sane = {
-    enable = true;
-    extraBackends = with pkgs; [sane-airscan];
-    disabledDefaultBackends = ["escl"];
+  hardware = {
+    sane = {
+      enable = true;
+      extraBackends = with pkgs; [ sane-airscan ];
+    };
   };
 }
