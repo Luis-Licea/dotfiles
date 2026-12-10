@@ -93,7 +93,7 @@ def sort_category_groups(data):
     return sorted_data
 
 
-def income_and_expenses(workbook, data, label, bold, bold_center, decimal):
+def income_and_expenses(workbook, data, label, bold, bold_center, decimal, bold_decimal):
     worksheet = workbook.add_worksheet()
     worksheet.merge_range('A1:D1', f"Income and Expenses {label}", bold_center)
 
@@ -107,6 +107,7 @@ def income_and_expenses(workbook, data, label, bold, bold_center, decimal):
     category_col = 1
 
     # Groups
+    total = 0
     for category_group_name, category_group in data.items():
         worksheet.write(row, category_group_col, category_group_name, bold)
         row += 1
@@ -117,12 +118,23 @@ def income_and_expenses(workbook, data, label, bold, bold_center, decimal):
             row += 1
 
             # Transactions
+            subtotal = 0
             for transaction in category:
                 for col, value in enumerate(['Date', 'Notes', 'Payee', 'Amount']):
+                    if value == 'Amount':
+                        subtotal += transaction[value]
+                        total += transaction[value]
                     worksheet.write(row, col, transaction[value])
                 row += 1
 
+            worksheet.write(row, col - 1, 'Subtotal', bold)
+            worksheet.write(row, col, subtotal, bold_decimal)
+            row += 1
+
         row += 1 # Empty line for breaking Category_Group
+
+    worksheet.write(row - 1, col - 1, 'Total', bold)
+    worksheet.write(row - 1, col, total, bold_decimal)
 
     worksheet.set_column('A:A', 13) # Date
     worksheet.set_column('B:B', 25) # Payee
@@ -251,8 +263,9 @@ def write_workbook(file_name: str, data, transactions, label: str, end_date):
     bold = workbook.add_format({"bold": True})
     bold_center = workbook.add_format({ 'bold': True, 'align': 'center', 'valign': 'vcenter' })
     decimal = workbook.add_format({'num_format': '#,##0.00'})
+    bold_decimal = workbook.add_format({'bold': True, 'num_format': '#,##0.00'})
 
-    income_and_expenses(workbook, data, label, bold, bold_center, decimal)
+    income_and_expenses(workbook, data, label, bold, bold_center, decimal, bold_decimal)
     profit_summary(workbook, data, label, bold, bold_center, decimal)
     line_chart(workbook, transactions, end_date)
 
