@@ -14,12 +14,12 @@ def main [] {
     scanimage ...$options -h
 }
 
-# Scan and save file as a PNG
+# Scan and save file as a mid resolution PNG
 def --wrapped "main png" [...args] {
     scanimage ...$options --output $"(timestamp).png" ...$args
 }
 
-# Scan multiple files and save them as a single PDF
+# Scan multiple files in mid resolution and save them as a single PDF
 def "main pdf" [...args] {
     scanimage ...$options --format pdf --batch=$"(timestamp).pdf" --batch-prompt ...$args
 }
@@ -29,7 +29,7 @@ def "main photo" [...args] {
     main png --resolution 600 ...$args
 }
 
-# Scan, crop, and save a check as a PNG
+# Scan, crop, and save a check as a mid resolution PNG
 def "main check" [...args] {
     main png -x 153  -y 70 ...$args
 }
