@@ -16,6 +16,7 @@
     systemPackages = with pkgs; [
       adwaita-icon-theme # Fix missing icons.
       baobab # disk usage analyzer
+      bluetuith # Control bluetooth via waybar
       dunst # Notification server.
       gnome-calendar
       gnome-clocks
