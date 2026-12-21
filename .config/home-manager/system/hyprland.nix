@@ -31,6 +31,12 @@
       xdg-utils # for opening default programs when clicking links
       thunar # dolphin installs the fucking annoying, intrusive kwallet
 
+      # Screenshots
+      grim
+      slurp
+      tesseract
+      wl-clipboard
+
       # Terminal
       kitty
 
@@ -68,7 +74,6 @@
       ripgrep # Search files.
 
       keepassxc
-      wl-clipboard
 
       # Files
       onlyoffice-desktopeditors

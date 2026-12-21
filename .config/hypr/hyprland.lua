@@ -297,9 +297,9 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill waybar || waybar")) -- Toggle 
 -- Screenshot keybindings
 local filename = "\"$(date +'%F %T').png\""
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m output -f " .. filename)) -- Monitor screenshot
-hl.bind("ALT + Print", hl.dsp.exec_cmd("hyprshot -m window -f " .. filename)) -- Window screenshot
-hl.bind("ALT + SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region -f " .. filename)) -- Region screenshot
-
+hl.bind("ALT + Print", hl.dsp.exec_cmd("hyprshot -m region -f " .. filename)) -- Region screenshot
+hl.bind("ALT + SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m window -f " .. filename)) -- Window screenshot
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | tesseract stdin stdout | wl-copy --trim-newline')) -- Scan text via OCR
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -439,4 +439,3 @@ hl.window_rule({
   match       = { class = "^cloud-drive-ui$" },
   stay_focused = true,
 })
-
