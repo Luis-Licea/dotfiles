@@ -299,7 +299,7 @@ local filename = "\"$(date +'%F %T').png\""
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m output -f " .. filename)) -- Monitor screenshot
 hl.bind("ALT + Print", hl.dsp.exec_cmd("hyprshot -m region -f " .. filename)) -- Region screenshot
 hl.bind("ALT + SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m window -f " .. filename)) -- Window screenshot
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | tesseract stdin stdout | wl-copy --trim-newline')) -- Scan text via OCR
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | tesseract stdin stdout | sed -re "s/^[[:blank:]]+|[[:blank:]]+$//g" -e "s/[[:blank:]]+/ /g" | wl-copy')) -- Scan text via OCR, remove leading and trailing whitespace
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
