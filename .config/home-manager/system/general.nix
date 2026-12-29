@@ -20,7 +20,7 @@
     ./fonts.nix
     ./printer.nix
     # ./wine.nix
-    # ./audio.nix
+    ./audio.nix
     # ./block-youtube.nix
     ./ntfs.nix
     # ./virtualization.nix
